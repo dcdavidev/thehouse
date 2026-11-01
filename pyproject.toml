@@ -5,7 +5,7 @@ description = "A high-performance text-based horror engine for immersive surviva
 authors = [{ name = "Davide Di Criscito", email = "dcdavidev@gmail.com" }]
 license = { text = "MIT" }
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 keywords = [
   "horror",
   "game",
@@ -19,14 +19,14 @@ classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: End Users/Desktop",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.14",
   "Topic :: Games/Entertainment :: Side-Scrolling/Arcade Games",
   "Topic :: Games/Entertainment :: Simulation",
 ]
 dependencies = [
-  "pyfiglet>=1.0.2,<2.0.0",
-  "questionary>=2.1.0,<3.0.0",
-  "rich>=14.0.0,<15.0.0",
+  "pyfiglet>=1.0.4,<2.0.0",
+  "questionary>=2.1.1,<3.0.0",
+  "rich>=15.0.0,<16.0.0",
 ]
 
 [project.scripts]
@@ -38,11 +38,11 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
-  "ruff>=0.15.5,<0.16.0",
-  "poethepoet>=0.42.0,<0.43.0",
-  "commitizen>=4.13.0,<5.0.0",
-  "lefthook>=2.1.3",
-  "pytest>=9.0.0",
+  "ruff>=0.17.3,<0.18.0",
+  "poethepoet>=0.49.0,<0.50.0",
+  "commitizen>=4.19.3,<5.0.0",
+  "lefthook>=2.2.2",
+  "pytest>=9.2.0",
   "pytest-xdist>=3.8.0",
 ]
 
@@ -51,7 +51,7 @@ packages = ["thehouse"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I"]
