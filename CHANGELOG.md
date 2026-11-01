@@ -262,6 +262,12 @@
 
 - rename game_engine into thehouse
 
+## v2.8.1 (2026-11-01)
+
+### Fix
+
+- upgrade to python 3.14, update dependencies and actions, and exclude dev group in container
+
 ## v2.8.0 (2026-03-09)
 
 ### Feat
