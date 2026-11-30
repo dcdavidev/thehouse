@@ -1,0 +1,79 @@
+{
+  "name": "@dcdavidev/thehouse",
+  "version": "2.8.1",
+  "description": "A high-performance text-based horror engine for immersive survival experiences.",
+  "keywords": [
+    "horror",
+    "game",
+    "text-based",
+    "adventure",
+    "cli",
+    "interactive-fiction",
+    "survival"
+  ],
+  "homepage": "https://github.com/dcdavidev/thehouse#readme",
+  "bugs": {
+    "url": "https://github.com/dcdavidev/thehouse/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dcdavidev/thehouse.git"
+  },
+  "license": "AGPL-3.0-only",
+  "author": {
+    "name": "Davide Di Criscito",
+    "email": "info@dcdavidev.me",
+    "url": "https://dcdavidev.me"
+  },
+  "type": "module",
+  "bin": {
+    "thehouse": "./npm/bin/thehouse.js"
+  },
+  "files": [
+    "npm/bin"
+  ],
+  "scripts": {
+    "build": "uv build",
+    "build:binary": "uv run --group build poe build-binary",
+    "commit": "czg",
+    "fmt": "uv run ruff format . && prettier --ignore-unknown --write .",
+    "fmt:check": "uv run ruff format --check . && prettier --ignore-unknown --check .",
+    "lint": "pnpm lint:python && pnpm lint:workspace && pnpm lint:spelling && pnpm fmt:check",
+    "lint:fix": "pnpm lint:python:fix && pnpm lint:workspace:fix && pnpm fmt && pnpm lint:spelling",
+    "lint:python": "uv run ruff check .",
+    "lint:python:fix": "uv run ruff check --fix .",
+    "lint:spelling": "cspell --no-progress --no-summary .",
+    "lint:workspace": "eslint --no-warn-ignored .",
+    "lint:workspace:fix": "eslint --no-warn-ignored --fix .",
+    "prepare": "lefthook install",
+    "release:version": "node scripts/release-version.mjs",
+    "start": "uv run thehouse",
+    "test": "uv run poe test"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "catalog:",
+    "@commitlint/config-conventional": "catalog:",
+    "@dcdavidev/commitlint-config": "catalog:",
+    "@dcdavidev/cspell-config": "catalog:",
+    "@dcdavidev/cz-config": "catalog:",
+    "@dcdavidev/editorconfig": "catalog:",
+    "@dcdavidev/eslint-plugin": "catalog:",
+    "@dcdavidev/prettier-config": "catalog:",
+    "@dcdavidev/spellbookx": "catalog:",
+    "@dcdavidev/vscode-config": "catalog:",
+    "cspell": "catalog:",
+    "czg": "catalog:",
+    "eslint": "catalog:",
+    "lefthook": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
