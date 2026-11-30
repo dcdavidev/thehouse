@@ -27,7 +27,7 @@
   },
   "type": "module",
   "bin": {
-    "thehouse": "./npm/bin/thehouse.js"
+    "thehouse": "npm/bin/thehouse.js"
   },
   "files": [
     "npm/bin"
