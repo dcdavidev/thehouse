@@ -1,3 +1,4 @@
+# cspell:ignore pypa pyflow pypackages dmypy
 # Byte-compiled / optimized / DLL files
 __pycache__/
 thehouse/helpers/constants.pyc
@@ -128,3 +129,5 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+node_modules/

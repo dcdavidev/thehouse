@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "skills": {
+    "spellbook-commitlint-config": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-commitlint-config/SKILL.md",
+      "computedHash": "2369ea12577433a7d2ba8d33e94b93e806cf3f48dbbe8d05f0a63f6b924e5884"
+    },
+    "spellbook-cspell-config": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-cspell-config/SKILL.md",
+      "computedHash": "26cce3ee8ff4e2c1f8f436b221d7ab9e1f17821c7fc095ae4e6957f1834e3701"
+    },
+    "spellbook-cz-config": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-cz-config/SKILL.md",
+      "computedHash": "79ceb62b479beb03789ad6db1d201e3fda66c2f90b4589e6c72ba9d252500ce5"
+    },
+    "spellbook-editorconfig": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-editorconfig/SKILL.md",
+      "computedHash": "321d024b25ce38c0c3d99c4074d7031cb8b41fe6027f69a179c9ac47bf8058f6"
+    },
+    "spellbook-eslint-plugin": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-eslint-plugin/SKILL.md",
+      "computedHash": "1ed4d19fd454659d88aaeb12ef3ac4ebd5b701ee0737dd2738b4f217950a7e0e"
+    },
+    "spellbook-eslint-plugin-vuoto": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-eslint-plugin-vuoto/SKILL.md",
+      "computedHash": "a5c6058a77eeb7d63f21117d11cad98f64026c75b45ad66896df51098e792df0"
+    },
+    "spellbook-prettier-config": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-prettier-config/SKILL.md",
+      "computedHash": "c84053d43ba68bac276c27f248d2a5580b5d2ea568c0a612bcfcb69dc44e1e0e"
+    },
+    "spellbook-setup": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-setup/SKILL.md",
+      "computedHash": "ff3db40f0d342818e614ff49d5ec336252c3cc1d877879cfe7d68e7f878e9c82"
+    },
+    "spellbook-shared-spells": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-shared-spells/SKILL.md",
+      "computedHash": "50819b0662743bc05e132e0d42d79d89b0f069c77b31b722cd74134ea21841a2"
+    },
+    "spellbook-typescript-config": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-typescript-config/SKILL.md",
+      "computedHash": "76adb05bc7222455cc9d03dc6e26c23553e1f2c7d087413ca49d5939de3be082"
+    },
+    "spellbook-vscode-config": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-vscode-config/SKILL.md",
+      "computedHash": "d6ab78aa16e5b59943794fe6cf3759dc8aeee0fc195e593bb6ea0e8553ef8416"
+    },
+    "spellbook-vuoto": {
+      "source": "dcdavidev/spellbook",
+      "commit": "a37a79035c64cde481de24d7aea3fab8850a3883",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/spellbook-vuoto/SKILL.md",
+      "computedHash": "c124dde952ac4a326c174cd99ee2595e788a4bb7326bb18538cb11a8529772ec"
+    }
+  }
+}

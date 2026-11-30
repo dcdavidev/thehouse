@@ -1,28 +1,51 @@
-commit-msg:
-  commands:
-    commitizen-check:
-      run: uvx --from commitizen cz check --commit-msg-file {1}
+assert_lefthook_installed: true
 
 pre-commit:
-  parallel: true
-  commands:
-    ruff-check:
-      glob: "*.py"
-      # Ruff runs perfectly in isolation, incredibly fast
+  piped: true
+  jobs:
+    - name: ruff-check
+      glob: '*.py'
       run: uvx ruff check --fix {staged_files}
-    ruff-format:
-      glob: "*.py"
+      stage_fixed: true
+    - name: ruff-format
+      glob: '*.py'
       run: uvx ruff format {staged_files}
-    pytest:
+      stage_fixed: true
+    - name: eslint
+      run: pnpm exec eslint --no-warn-ignored --fix {staged_files}
+      stage_fixed: true
+    - name: prettier
+      run: pnpm exec prettier --ignore-unknown --write {staged_files}
+      stage_fixed: true
+    - name: cspell
+      run: pnpm exec cspell --no-progress --no-summary --no-must-find-files {staged_files}
+      fail_text: Fix the misspelling or add the word to the CSpell dictionary.
+    - name: pytest
       # Pytest MUST run within the project context to access dependencies
       run: uv run pytest tests/ -n auto --dist loadscope
-      tags: backend test
-      stage_fixed: true
+      tags: [backend, test]
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1} --verbose
+      fail_text: 'Use Conventional Commits, for example "feat: add a page".'
 
 pre-push:
-  commands:
-    full-test:
-      # Same as above, requires project context
+  jobs:
+    - name: full-test
       run: uv run pytest tests/
-    full-lint:
+    - name: full-lint
       run: uvx ruff check .
+
+post-merge:
+  jobs:
+    - name: install
+      files: git diff --name-only HEAD@{1} HEAD
+      glob: pnpm-lock.yaml
+      run: pnpm install
+
+post-checkout:
+  jobs:
+    - name: install
+      run: '[ "{3}" != 1 ] || git diff --quiet {1} {2} -- pnpm-lock.yaml || pnpm install'

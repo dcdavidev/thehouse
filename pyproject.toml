@@ -1,79 +1,68 @@
 [project]
-name = "thehouse"
-version = "2.8.1"
-description = "A high-performance text-based horror engine for immersive survival experiences."
-authors = [{ name = "Davide Di Criscito", email = "dcdavidev@gmail.com" }]
-license = { text = "MIT" }
-readme = "README.md"
-requires-python = ">=3.14"
+name = 'thehouse'
+version = '2.8.1'
+description = 'A high-performance text-based horror engine for immersive survival experiences.'
+authors = [{ name = 'Davide Di Criscito', email = 'dcdavidev@gmail.com' }]
+license = 'AGPL-3.0-only'
+license-files = ['LICENSE']
+readme = 'README.md'
+requires-python = '>=3.14'
 keywords = [
-  "horror",
-  "game",
-  "text-based",
-  "adventure",
-  "cli",
-  "interactive-fiction",
-  "survival",
+  'horror',
+  'game',
+  'text-based',
+  'adventure',
+  'cli',
+  'interactive-fiction',
+  'survival',
 ]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
-  "Intended Audience :: End Users/Desktop",
-  "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.14",
-  "Topic :: Games/Entertainment :: Side-Scrolling/Arcade Games",
-  "Topic :: Games/Entertainment :: Simulation",
+  'Development Status :: 5 - Production/Stable',
+  'Intended Audience :: End Users/Desktop',
+  'Programming Language :: Python :: 3',
+  'Programming Language :: Python :: 3.14',
+  'Topic :: Games/Entertainment :: Side-Scrolling/Arcade Games',
+  'Topic :: Games/Entertainment :: Simulation',
 ]
 dependencies = [
-  "pyfiglet>=1.0.4,<2.0.0",
-  "questionary>=2.1.1,<3.0.0",
-  "rich>=15.0.0,<16.0.0",
+  'pyfiglet>=1.0.4,<2.0.0',
+  'questionary>=2.1.1,<3.0.0',
+  'rich>=15.0.0,<16.0.0',
 ]
 
 [project.scripts]
-thehouse = "thehouse:main"
+thehouse = 'thehouse:main'
 
 [build-system]
-requires = ["hatchling"]
-build-backend = "hatchling.build"
+requires = ['hatchling']
+build-backend = 'hatchling.build'
 
 [dependency-groups]
+build = [
+  'pyinstaller>=6.22.3,<7.0.0',
+]
 dev = [
-  "ruff>=0.17.3,<0.18.0",
-  "poethepoet>=0.49.0,<0.50.0",
-  "commitizen>=4.19.3,<5.0.0",
-  "lefthook>=2.2.2",
-  "pytest>=9.2.0",
-  "pytest-xdist>=3.8.0",
+  'ruff>=0.17.6,<0.18.0',
+  'poethepoet>=0.49.0,<0.50.0',
+  'pytest>=9.2.0',
+  'pytest-xdist>=3.8.0',
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["thehouse"]
+packages = ['thehouse']
 
 [tool.ruff]
 line-length = 120
-target-version = "py314"
+target-version = 'py314'
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I"]
-
-[tool.commitizen]
-name = "cz_conventional_commits"
-version = "2.8.1"
-tag_format = "v$version"
-update_changelog_on_bump = true
-major_version_zero = false
-version_files = [
-  "pyproject.toml:version",
-]
-bump_message = "chore: version $current_version → $new_version"
-bump_pattern = "^(feat|fix|refactor|perf|ci|chore)"
-change_type_map = { "feat" = "Feat", "fix" = "Fix", "refactor" = "Refactor", "perf" = "Perf", "ci" = "CI", "chore" = "Chore" }
+select = ['E', 'F', 'W', 'I']
 
 [tool.poe.tasks]
-play = "python -m thehouse"
-release = "cz bump --changelog --check-consistency --yes"
-commit = "cz commit"
-lint = "ruff check ."
-fix = "ruff check --fix ."
-format = "ruff format ."
-test = "pytest tests/ -n auto"
+play = 'python -m thehouse'
+lint = 'ruff check .'
+fix = 'ruff check --fix .'
+format = 'ruff format .'
+test = 'pytest tests/ -n auto'
+# Standalone binary for the npm packages (see npm/pack.mjs): dist/thehouse[.exe]
+build-binary = 'pyinstaller --onefile --name thehouse --collect-data pyfiglet --distpath dist --workpath build/pyinstaller --specpath build --noconfirm --clean thehouse/__main__.py'
