@@ -1,3 +1,9 @@
+## 2.9.1 (2026-11-30)
+
+### Fix
+
+- keep the thehouse command in the npm package
+
 ## 2.9.0 (2026-11-30)
 
 ### Feat
