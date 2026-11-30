@@ -1,0 +1,76 @@
+name: Publish to npm
+
+# Publishes the platform packages with the binaries of the game, then the
+# @dcdavidev/thehouse package, to npmjs.com when a version tag such as v1.2.3
+# is pushed.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a publish halfway: queue the next one instead.
+concurrency:
+  group: publish-npm
+  cancel-in-progress: false
+
+env:
+  # Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  check-version:
+    uses: ./.github/workflows/check-version.yml
+
+  build:
+    needs: check-version
+    uses: ./.github/workflows/build-binaries.yml
+
+  publish:
+    name: publish to npmjs.com
+    needs: [check-version, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: npm-*
+          path: npm-dist
+          merge-multiple: true
+
+      # Versions that are already published are skipped, so the workflow can
+      # be run again safely after a partial failure.
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSION: ${{ needs.check-version.outputs.version }}
+        run: |
+          publish() {
+            name="$(node -p "require('./$1/package.json').name")"
+            if npm view "$name@$VERSION" version > /dev/null 2>&1; then
+              echo "$name@$VERSION is already published, skipping."
+            else
+              npm publish "./$1"
+            fi
+          }
+          # Artifacts lose the executable bit
+          chmod +x npm-dist/thehouse-*/bin/thehouse 2> /dev/null || true
+          # Platform packages first: the main package depends on them
+          for dir in npm-dist/thehouse-*; do
+            publish "$dir"
+          done
+          # The root package.json is the main package
+          node npm/pack.mjs release
+          publish .

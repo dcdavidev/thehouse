@@ -1,0 +1,74 @@
+name: Release Version
+
+# Bumps the version when commits are pushed or pull requests are merged to
+# main. scripts/release-version.mjs picks the bump from the Conventional
+# Commits since the last tag (feat: minor, fix/perf/refactor/build: patch,
+# breaking change: major), updates pyproject.toml, uv.lock, package.json and
+# CHANGELOG.md, then this workflow commits the release and pushes a v* tag.
+# The tag starts the publish workflows.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Never cancel a release halfway: queue the next push instead, so each one
+# starts from the previous release commit.
+concurrency:
+  group: release-version
+  cancel-in-progress: false
+
+env:
+  # Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  release:
+    name: bump the version
+    # The release commit of this workflow must not start another release.
+    if: ${{ !startsWith(github.event.head_commit.message, 'chore(release):') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full history and tags, to find the last release tag.
+          fetch-depth: 0
+          ref: main
+          # Tags pushed with GITHUB_TOKEN do not start other workflows, so the
+          # release is pushed with a personal access token.
+          token: ${{ secrets.GH_PAT }}
+
+      # pnpm version comes from "packageManager" in package.json
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - uses: astral-sh/setup-uv@v10.4.0
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Bump the version
+        id: bump
+        run: node scripts/release-version.mjs
+
+      - name: Commit, tag and push
+        if: steps.bump.outputs.version != ''
+        env:
+          VERSION: ${{ steps.bump.outputs.version }}
+          PREVIOUS: ${{ steps.bump.outputs.previous }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pyproject.toml uv.lock package.json CHANGELOG.md
+          git commit -m "chore(release): version $PREVIOUS → $VERSION"
+          # Another commit may have landed on main while this job ran.
+          git pull --rebase origin main
+          git tag -a "v$VERSION" -m "v$VERSION"
+          git push origin HEAD:main --follow-tags

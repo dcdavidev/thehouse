@@ -1,0 +1,71 @@
+name: Build Binaries
+
+# Called by the npm publish workflows: freezes the game with PyInstaller on
+# every platform and uploads one npm package per platform as an artifact
+# named npm-<os>-<cpu> (see npm/pack.mjs).
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+env:
+  # Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  build:
+    name: build binary (${{ matrix.platform }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { platform: linux-x64, runner: ubuntu-latest }
+          - { platform: linux-arm64, runner: ubuntu-24.04-arm }
+          - { platform: darwin-x64, runner: macos-15-intel }
+          - { platform: darwin-arm64, runner: macos-latest }
+          - { platform: win32-x64, runner: windows-latest }
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+
+      - name: Build the binary
+        run: uv run --no-dev --group build poe build-binary
+
+      - name: Smoke test the binary
+        shell: bash
+        run: |
+          BIN=dist/thehouse
+          [ -f dist/thehouse.exe ] && BIN=dist/thehouse.exe
+          # The game waits for input. It must not crash while starting.
+          "$BIN" < /dev/null > smoke.log 2>&1 &
+          PID=$!
+          sleep 5
+          kill "$PID" 2>/dev/null || true
+          if grep -qE "Traceback|ModuleNotFoundError|FileNotFoundError|Failed to execute script" smoke.log; then
+            cat smoke.log
+            exit 1
+          fi
+
+      - name: Pack the platform package
+        shell: bash
+        run: |
+          BIN=dist/thehouse
+          [ -f dist/thehouse.exe ] && BIN=dist/thehouse.exe
+          node npm/pack.mjs platform "$BIN" npm-dist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: npm-${{ matrix.platform }}
+          path: npm-dist/
+          if-no-files-found: error

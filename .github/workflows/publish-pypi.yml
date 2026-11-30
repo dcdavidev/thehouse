@@ -1,0 +1,53 @@
+# cspell:ignore pypa
+name: Publish to PyPI
+
+# Builds the Python package and publishes it to pypi.org when a version tag
+# such as v1.2.3 is pushed.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a publish halfway: queue the next one instead.
+concurrency:
+  group: publish-pypi
+  cancel-in-progress: false
+
+env:
+  # Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  check-version:
+    uses: ./.github/workflows/check-version.yml
+
+  publish:
+    name: publish to pypi.org
+    needs: check-version
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.4.0
+        with:
+          enable-cache: true
+
+      - name: Test
+        run: uv run poe test
+
+      - name: Build
+        run: uv build
+
+      # Versions that are already published are skipped, so the workflow can
+      # be run again safely.
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          password: ${{ secrets.PYPI_API_TOKEN }}
+          skip-existing: true

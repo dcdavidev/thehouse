@@ -1,0 +1,81 @@
+name: Publish to GitHub Packages
+
+# Publishes the same npm packages as publish-npm.yml to the GitHub Packages
+# npm registry (npm.pkg.github.com) when a version tag such as v1.2.3 is
+# pushed. The Docker image goes to GHCR with publish-docker.yml.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never cancel a publish halfway: queue the next one instead.
+concurrency:
+  group: publish-github-packages
+  cancel-in-progress: false
+
+env:
+  # Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  check-version:
+    uses: ./.github/workflows/check-version.yml
+
+  build:
+    needs: check-version
+    uses: ./.github/workflows/build-binaries.yml
+
+  publish:
+    name: publish to npm.pkg.github.com
+    needs: [check-version, build]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      # Sends the @dcdavidev scope to GitHub Packages. The token comes from
+      # the environment, so it is never written to disk.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@dcdavidev'
+
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: npm-*
+          path: npm-dist
+          merge-multiple: true
+
+      # Versions that are already published are skipped, so the workflow can
+      # be run again safely after a partial failure. GitHub Packages does not
+      # support provenance statements, so they are turned off here.
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.check-version.outputs.version }}
+        run: |
+          publish() {
+            (cd "$1" && npm pkg delete publishConfig.provenance)
+            name="$(node -p "require('./$1/package.json').name")"
+            if npm view "$name@$VERSION" version > /dev/null 2>&1; then
+              echo "$name@$VERSION is already published, skipping."
+            else
+              npm publish "./$1"
+            fi
+          }
+          # Artifacts lose the executable bit
+          chmod +x npm-dist/thehouse-*/bin/thehouse 2> /dev/null || true
+          # Platform packages first: the main package depends on them
+          for dir in npm-dist/thehouse-*; do
+            publish "$dir"
+          done
+          # The root package.json is the main package
+          node npm/pack.mjs release
+          publish .

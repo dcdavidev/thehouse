@@ -1,0 +1,62 @@
+name: 🐛 Bug Report
+description: Report something that does not work as expected.
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Search the [existing issues](https://github.com/dcdavidev/thehouse/issues) first to make sure it has not been reported.
+  - type: dropdown
+    id: install
+    attributes:
+      label: 📦 How Do You Play?
+      description: How did you install or start the game?
+      options:
+        - npm (npx @dcdavidev/thehouse, npm install --global)
+        - pip, pipx or uvx (PyPI)
+        - Docker (Docker Hub or GHCR)
+        - From the source code
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 🏷️ Game Version
+      placeholder: 2.8.1
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 🏚️ What Happened?
+      description: Describe what you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: 🔁 Steps to Reproduce
+      description: The room you were in and the choices that you made.
+      placeholder: |
+        1. Start a new game
+        2. Go to the kitchen
+        3. Pick up the knife ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 📜 Logs or Error Output
+      description: Paste any relevant output. It is formatted as code automatically.
+      render: shell
+  - type: textarea
+    id: environment
+    attributes:
+      label: 💻 Environment
+      description: Your operating system and terminal, and the Python or Node.js version if you play with pip or npm.
+      placeholder: |
+        OS: Ubuntu 24.04
+        Terminal: GNOME Terminal
+        Python: 3.14.0 / Node.js: 26.0.0
+    validations:
+      required: true
