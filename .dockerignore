@@ -1,11 +1,13 @@
-.git
-.github
-.venv
-.pytest_cache
-.ruff_cache
-.vscode
-__pycache__
-*.py[cod]
-dist
-build
-*.egg-info
+# Allow-list: the image needs only the Python package and the files that
+# hatchling reads to build it. Everything else stays out of the build context,
+# so new files (node_modules, docs, local builds, secrets) cannot leak in.
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!LICENSE
+!thehouse
+
+# Bytecode from local runs, at any depth: the image compiles its own.
+**/__pycache__
+**/*.py[cod]
