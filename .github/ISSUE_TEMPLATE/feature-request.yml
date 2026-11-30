@@ -1,0 +1,46 @@
+name: ✨ Feature Request
+description: Suggest a new feature or an improvement.
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem you want to solve before the solution, so that we can agree on the approach.
+  - type: dropdown
+    id: area
+    attributes:
+      label: 📦 Area
+      description: Which part of the game would the feature change?
+      options:
+        - Gameplay and story (rooms, items, endings)
+        - Terminal UI and prompts
+        - Installation (npm, PyPI, Docker)
+        - Development tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 🎯 Problem
+      description: What problem does this feature solve? Why do you need it?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 💡 Proposed Solution
+      description: Describe the change you want, with an example of the gameplay or the code if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 🔀 Alternatives
+      description: Other solutions or workarounds that you considered.
+  - type: checkboxes
+    id: contribution
+    attributes:
+      label: 🤝 Contribution
+      options:
+        - label: I am willing to open a pull request for this feature.
