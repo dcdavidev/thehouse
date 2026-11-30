@@ -1,3 +1,14 @@
+## 2.9.0 (2026-11-30)
+
+### Feat
+
+- ship the game on npm with standalone binaries
+
+### Build
+
+- slim the docker image and run it as non-root
+- replace commitizen with the spellbook tooling
+
 ## 2.7.2 (2026-03-06)
 
 ## 2.7.1 (2026-03-06)
