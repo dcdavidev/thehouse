@@ -40,7 +40,9 @@ jobs:
           node-version-file: .nvmrc
 
       - name: Build the binary
-        run: uv run --no-dev --group build poe build-binary
+        # poe is a dev tool: keep the dev group. PyInstaller bundles only the
+        # modules that the game imports, so the dev tools stay out of the binary.
+        run: uv run --group build poe build-binary
 
       - name: Smoke test the binary
         shell: bash
