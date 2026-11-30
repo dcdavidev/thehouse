@@ -190,17 +190,13 @@ class Livingroom(Room):
         print_pause("You need a combination!")
 
         while True:
-            choice = validate_text_input(
-                "Enter the combination (4 digits), or type 'back': "
-            )
+            choice = validate_text_input("Enter the combination (4 digits), or type 'back': ")
 
             if choice.lower() == "back":
                 return str(self)
             else:
                 if choice == str(self.safe_combination).zfill(4) or choice == str(self.safe_combination):
-                    print_pause(
-                        ["You successfully open the safe!", "Inside, there is a key!"]
-                    )
+                    print_pause(["You successfully open the safe!", "Inside, there is a key!"])
                     self.player.pick_an_item(HOUSE_KEY_3)
                     self.safe_open = True
 

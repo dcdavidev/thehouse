@@ -90,9 +90,7 @@ class Hallway(Room):
 
     def table(self):
         """Let the user check if there's something inside the table."""
-        print_pause(
-            ["You open the drawer and find that it is empty.", "You go back."]
-        )
+        print_pause(["You open the drawer and find that it is empty.", "You go back."])
         return str(self)
 
     def left(self):

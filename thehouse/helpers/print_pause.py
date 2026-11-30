@@ -5,14 +5,17 @@ This function will print a message and then it will pause the terminal
 
 import sys
 import time
+
 from pyfiglet import Figlet
 from rich.console import Console
+from rich.live import Live
 from rich.panel import Panel
 from rich.text import Text
-from rich.live import Live
+
 from .ui import make_layout
 
 console = Console()
+
 
 def print_pause(content, sleep=1):
     """Print a message (or multiple) and pause the terminal with an appbar.
@@ -38,18 +41,22 @@ def print_pause(content, sleep=1):
         else:
             # Display lines one by one inside the same box
             accumulated_text = Text()
-            
+
             # Live display makes it look truly persistent during the pause
-            with Live(make_layout(Panel(accumulated_text, border_style="bright_blue", padding=(1, 2))), 
-                      console=console, refresh_per_second=4, transient=True) as live:
+            with Live(
+                make_layout(Panel(accumulated_text, border_style="bright_blue", padding=(1, 2))),
+                console=console,
+                refresh_per_second=4,
+                transient=True,
+            ) as live:
                 for i, line in enumerate(lines):
                     if i > 0:
                         accumulated_text.append("\n\n")
-                    
+
                     accumulated_text.append(str(line))
                     live.update(make_layout(Panel(accumulated_text, border_style="bright_blue", padding=(1, 2))))
                     time.sleep(sleep)
-            
+
             # Final print to keep it in terminal history
             console.print(make_layout(Panel(accumulated_text, border_style="bright_blue", padding=(1, 2))))
 

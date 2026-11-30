@@ -1,5 +1,6 @@
 """Game state manager."""
 
+
 class GameState:
     player = None
     current_room = "Bedroom"

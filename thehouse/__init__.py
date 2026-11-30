@@ -1,4 +1,4 @@
 """The House."""
 
 # Expose main for entry point
-from .play import main
+from .play import main as main

@@ -62,9 +62,7 @@ class Kitchen(Room):
         return "hall"
 
     def _search_drawers(self, wall):
-        print_pause(
-            ["There are three drawers here. You decide to check them all."]
-        )
+        print_pause(["There are three drawers here. You decide to check them all."])
         return self.pick_a_drawer(wall)
 
     def left(self):

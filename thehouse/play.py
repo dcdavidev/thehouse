@@ -1,4 +1,5 @@
 """This module is responsible of initializing the game."""
+
 from thehouse.characters import Player
 from thehouse.helpers import print_pause, validate_input
 from thehouse.thehouse import TheHouse

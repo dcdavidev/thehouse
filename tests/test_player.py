@@ -1,5 +1,7 @@
 from unittest.mock import patch
+
 from thehouse.characters.player import Player
+
 
 def test_player_initialization():
     player = Player()
@@ -7,16 +9,19 @@ def test_player_initialization():
     assert player.items == []
     assert 5 <= player.health <= 10
 
+
 def test_player_str():
     player = Player()
     player.health = 5
     player.escaped = False
     assert str(player) == "Player - health: 5; escaped False"
 
+
 def test_player_escape():
     player = Player()
     player.escape_the_house()
     assert player.escaped is True
+
 
 @patch("thehouse.characters.player.print_pause")
 def test_player_pick_item(mock_print):
@@ -26,11 +31,13 @@ def test_player_pick_item(mock_print):
     assert "Key" in player
     mock_print.assert_called_with("You pick Key!")
 
+
 @patch("thehouse.characters.player.print_pause")
 def test_player_print_items_empty(mock_print):
     player = Player()
     player.print_items()
     mock_print.assert_called_with("Your pockets are empty!")
+
 
 @patch("thehouse.characters.player.print_pause")
 def test_player_print_items(mock_print):

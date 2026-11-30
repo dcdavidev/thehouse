@@ -2,7 +2,6 @@
 
 This class wraps all rooms and play the game
 """
-import random
 
 from pyfiglet import Figlet
 from rich.text import Text
@@ -16,7 +15,7 @@ class TheHouse:
     """TheHouse."""
 
     def __init__(self, player):
-        """Inizialize class.
+        """Initialize class.
 
         :param player: the instantiated player class.
         """
@@ -43,13 +42,16 @@ class TheHouse:
         banner = Text(banner_text, style="bold dim green")
         print_pause(banner, 3)
 
-        print_pause([
-            "Someone, or something hit you and you faint.",
-            "You hear that this someone or something drags you to someplace.",
-            "You open your eyes and find yourself lying on the floor.",
-            "Your head is pounding and it hurts.",
-            "With a lot of effort you stand up."
-        ], 2)
+        print_pause(
+            [
+                "Someone, or something hit you and you faint.",
+                "You hear that this someone or something drags you to someplace.",
+                "You open your eyes and find yourself lying on the floor.",
+                "Your head is pounding and it hurts.",
+                "With a lot of effort you stand up.",
+            ],
+            2,
+        )
 
     def play(self):
         """Play engine."""
@@ -58,7 +60,7 @@ class TheHouse:
         while not self.player.escaped and self.player.is_alive:
             # Update state before entering room
             GameState.update(room=self.current_room)
-            
+
             # a room's center() method returns the next room
             next_room = self.rooms[self.current_room].center()
             self.current_room = next_room

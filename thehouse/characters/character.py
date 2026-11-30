@@ -1,4 +1,5 @@
 """Character blueprint."""
+
 import random
 
 from rich.text import Text
@@ -20,7 +21,7 @@ class Character:
         return True if self.health > 0 else False
 
     def lose_health(self, damage=1) -> None:
-        """Take an amount of damage and substract it to health.
+        """Take an amount of damage and subtract it from health.
 
         :param damage: the amount of damage as integer the character takes.
         """
@@ -40,9 +41,9 @@ class Character:
         # Use rich Text for health bar coloring
         health_stars = "*" * self.health
         pt_lost = "-" * (self.max_health - self.health)
-        
+
         health_text = Text("Health: ", style="bold")
         health_text.append(health_stars, style="red")
         health_text.append(pt_lost, style="dim")
-        
+
         print_pause(health_text)
