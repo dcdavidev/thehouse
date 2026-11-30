@@ -1,10 +1,11 @@
 """random_death.
 
 This function will print a random death from the DEATHS variable.
-It uses the print_pause funtion
+It uses the print_pause function
 """
 
 import random
+
 from rich.text import Text
 
 from .print_pause import print_pause

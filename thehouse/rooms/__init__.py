@@ -1,4 +1,5 @@
 """This file is responsible of exporting all rooms."""
+
 from .bedroom import Bedroom
 from .diningroom import Diningroom
 from .hall import Hall

@@ -111,9 +111,7 @@ class Bedroom(Room):
                 print_pause("You go back to the center of the room.")
                 return str(self)
             else:
-                print_pause(
-                    "There are some clothes in it. You dig through them to find something..."
-                )
+                print_pause("There are some clothes in it. You dig through them to find something...")
 
                 if choice == self.key_in_drawer:
                     if HOUSE_KEY_1 in self.player.items:

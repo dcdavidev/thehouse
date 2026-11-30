@@ -98,8 +98,7 @@ class Studio(Room):
         print_pause(
             [
                 "On your left, there is a shelf full of books.",
-                "You run your finger along the dusty spines "
-                "and quickly read the titles.",
+                "You run your finger along the dusty spines and quickly read the titles.",
                 "There are so many books on this shelf.",
                 "You wonder if you have ever read this many books.",
             ]
@@ -112,6 +111,7 @@ class Studio(Room):
         if self.key_in_book == 1 and (STUDIO_KEY not in self.player.items):
             self.pick_the_key()
         else:
+            # Dante, Inferno V, in Italian: cspell:disable
             print_pause(
                 [
                     "Amor, ch’a nullo amato amar perdona,",
@@ -119,6 +119,7 @@ class Studio(Room):
                     "che, come vedi, ancor non m’abbandona",
                 ]
             )
+            # cspell:enable
 
     def book_the_king_in_yellow(self):
         """Print content of The King in Yellow book."""
@@ -195,14 +196,9 @@ class Studio(Room):
             choice = validate_input("Your choice:", ["yes", "no"])
 
             if choice == "yes":
-                if (
-                    STUDIO_KEY in self.player.items
-                    or PASSEPARTOUT in self.player.items
-                ):
+                if STUDIO_KEY in self.player.items or PASSEPARTOUT in self.player.items:
                     self.door_locked = False
-                    print_pause(
-                        ["You use a key to unlock the door.", "You exit the studio."]
-                    )
+                    print_pause(["You use a key to unlock the door.", "You exit the studio."])
                     return "hallway"
                 else:
                     print_pause(

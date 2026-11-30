@@ -1,6 +1,5 @@
 """Player."""
 
-from thehouse.helpers.constants import *
 from thehouse.helpers.print_pause import print_pause
 
 from .character import Character

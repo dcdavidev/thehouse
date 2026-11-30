@@ -6,6 +6,7 @@ Sides:
 - BACKWARD: corpse
 - LEFT: door to the hall
 """
+
 import random
 
 from thehouse.helpers import print_pause
@@ -61,9 +62,7 @@ class Diningroom(Room):
 
         if self.key_in_corpse == "forward":
             if HOUSE_KEY_2 in self.player.items:
-                print_pause(
-                    ["You already checked its pockets and found a key.", "You go back."]
-                )
+                print_pause(["You already checked its pockets and found a key.", "You go back."])
             else:
                 print_pause("You find a key!")
                 self.player.pick_an_item(HOUSE_KEY_2)
@@ -78,9 +77,7 @@ class Diningroom(Room):
 
         if self.key_in_corpse == "left":
             if HOUSE_KEY_2 in self.player.items:
-                print_pause(
-                    ["You already checked its pockets and found a key.", "You go back."]
-                )
+                print_pause(["You already checked its pockets and found a key.", "You go back."])
             else:
                 print_pause("You find a key!")
                 self.player.pick_an_item(HOUSE_KEY_2)
@@ -101,9 +98,7 @@ class Diningroom(Room):
 
         if self.key_in_corpse == "backward":
             if HOUSE_KEY_2 in self.player.items:
-                print_pause(
-                    ["You already checked its pockets and found a key.", "You go back."]
-                )
+                print_pause(["You already checked its pockets and found a key.", "You go back."])
             else:
                 print_pause("You find a key!")
                 self.player.pick_an_item(HOUSE_KEY_2)

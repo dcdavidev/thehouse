@@ -1,4 +1,5 @@
 """Monster."""
+
 import random
 
 from .character import Character
@@ -8,7 +9,7 @@ class Monster(Character):
     """Monster class."""
 
     def __init__(self, player):
-        """Inizialize the class with a player.
+        """Initialize the class with a player.
 
         :param player: the instantiated Player class.
         """
