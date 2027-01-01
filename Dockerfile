@@ -2,7 +2,7 @@
 
 # Build stage: installs the game and its dependencies into /app/.venv.
 FROM python:3.14-alpine AS builder
-COPY --from=ghcr.io/astral-sh/uv:0.13.10@sha256:a3ea1357342c1a4bf9a0c53a3deb1b55379aefa037338d8113d5771efa01774f /uv /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f /uv /bin/
 
 # Compile the bytecode at build time so the game starts faster, copy the files
 # out of the cache mount, leave out the dev group, and use the Python of the image.
